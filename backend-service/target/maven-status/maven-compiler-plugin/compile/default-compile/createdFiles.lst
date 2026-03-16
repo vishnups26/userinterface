@@ -1,0 +1,17 @@
+com/dashboard/dto/DashboardDto$Stats$StatsBuilder.class
+com/dashboard/dto/DashboardDto$ProfileUpdateRequest.class
+com/dashboard/BackendApplication.class
+com/dashboard/dto/DashboardDto$Metric$MetricBuilder.class
+com/dashboard/dto/DashboardDto$UserProfile.class
+com/dashboard/dto/DashboardDto$Stats.class
+com/dashboard/dto/DashboardDto$Notification$NotificationBuilder.class
+com/dashboard/dto/DashboardDto$ActivityEvent.class
+com/dashboard/dto/DashboardDto$Notification.class
+com/dashboard/dto/DashboardDto.class
+com/dashboard/dto/DashboardDto$ActivityEvent$ActivityEventBuilder.class
+com/dashboard/dto/DashboardDto$Order$OrderBuilder.class
+com/dashboard/service/DashboardService.class
+com/dashboard/dto/DashboardDto$Metric.class
+com/dashboard/dto/DashboardDto$Order.class
+com/dashboard/controller/DashboardController.class
+com/dashboard/dto/DashboardDto$UserProfile$UserProfileBuilder.class

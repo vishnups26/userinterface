@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backend-service
+  web:
+    cors:
+      allowed-origins: "*"
+
+logging:
+  level:
+    com.dashboard: INFO

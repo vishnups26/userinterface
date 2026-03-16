@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fa-solid fa-bolt"></i>
+      <span>DashBoard</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="overview">
+        <i class="fa-solid fa-house"></i><span>Overview</span>
+      </a>
+      <a href="#" class="nav-item" data-section="activity">
+        <i class="fa-solid fa-chart-line"></i><span>Activity</span>
+      </a>
+      <a href="#" class="nav-item" data-section="orders">
+        <i class="fa-solid fa-bag-shopping"></i><span>Orders</span>
+      </a>
+      <a href="#" class="nav-item" data-section="settings">
+        <i class="fa-solid fa-gear"></i><span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-right">
+        <span class="topbar-time" id="clock"></span>
+        <div class="avatar" id="topAvatar">
+          <img src="" alt="avatar" id="topAvatarImg" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ── OVERVIEW ──────────────────────────────────────── -->
+    <section class="section active" id="section-overview">
+      <div class="section-header">
+        <h1>Welcome back, <span id="heroName">...</span> 👋</h1>
+        <p class="subtitle">Here's what's happening with your account today.</p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card skeleton"></div>
+        <div class="stat-card skeleton"></div>
+        <div class="stat-card skeleton"></div>
+        <div class="stat-card skeleton"></div>
+      </div>
+
+      <!-- Profile card + quick info -->
+      <div class="two-col">
+        <div class="card profile-card" id="profileCard">
+          <div class="skeleton" style="height:180px;border-radius:12px"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-bell"></i> Notifications</h3>
+          <ul class="notif-list" id="notifList">
+            <li class="skeleton" style="height:40px;margin-bottom:10px;border-radius:8px"></li>
+            <li class="skeleton" style="height:40px;margin-bottom:10px;border-radius:8px"></li>
+            <li class="skeleton" style="height:40px;border-radius:8px"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACTIVITY ───────────────────────────────────────── -->
+    <section class="section" id="section-activity">
+      <div class="section-header">
+        <h1>Activity <span class="badge">Live</span></h1>
+        <p class="subtitle">Your recent account events.</p>
+      </div>
+      <div class="card">
+        <div class="timeline" id="timeline">
+          <p class="loading-text"><i class="fa-solid fa-spinner fa-spin"></i> Loading activity…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ORDERS ─────────────────────────────────────────── -->
+    <section class="section" id="section-orders">
+      <div class="section-header">
+        <h1>Orders</h1>
+        <p class="subtitle">Track all your purchases.</p>
+      </div>
+      <div class="card">
+        <div class="table-toolbar">
+          <input type="text" id="orderSearch" class="search-input" placeholder="Search orders…" />
+          <select id="statusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="DELIVERED">Delivered</option>
+            <option value="PROCESSING">Processing</option>
+            <option value="SHIPPED">Shipped</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th><th>Product</th><th>Date</th>
+                <th>Amount</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="5" class="loading-text"><i class="fa-solid fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS ───────────────────────────────────────── -->
+    <section class="section" id="section-settings">
+      <div class="section-header">
+        <h1>Settings</h1>
+        <p class="subtitle">Manage your account preferences.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-user-pen"></i> Edit Profile</h3>
+          <form class="settings-form" id="profileForm">
+            <label>Full Name<input type="text" id="settingName" /></label>
+            <label>Email<input type="email" id="settingEmail" /></label>
+            <label>Phone<input type="text" id="settingPhone" /></label>
+            <label>Location<input type="text" id="settingLocation" /></label>
+            <button type="submit" class="btn-primary">Save Changes</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-shield-halved"></i> Preferences</h3>
+          <div class="toggle-list">
+            <div class="toggle-item">
+              <span>Email Notifications</span>
+              <label class="toggle"><input type="checkbox" id="togEmail" checked /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-item">
+              <span>SMS Alerts</span>
+              <label class="toggle"><input type="checkbox" id="togSms" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-item">
+              <span>Dark Mode</span>
+              <label class="toggle"><input type="checkbox" id="togDark" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-item">
+              <span>Two-Factor Auth</span>
+              <label class="toggle"><input type="checkbox" id="tog2fa" checked /><span class="slider"></span></label>
+            </div>
+          </div>
+          <div class="danger-zone">
+            <h4>Danger Zone</h4>
+            <button class="btn-danger" onclick="alert('Account deletion is disabled in demo mode.')">
+              <i class="fa-solid fa-trash"></i> Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
